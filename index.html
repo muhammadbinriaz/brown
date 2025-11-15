@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Morgan | Auto Specialist</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+            /* Base Styles */
+            :root {
+                --primary: #2563eb;
+                --primary-dark: #1e40af;
+                --text-dark: #1f2937;
+                --text-light: #6b7280;
+                --bg-light: #f9fafb;
+                --white: #ffffff;
+                --border: #e5e7eb;
+                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                --transition: all 0.3s ease;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+                line-height: 1.6;
+                color: var(--text-dark);
+                background-color: var(--white);
+            }
+
+      img {
+          height: 100% !important;
+          width: 100% !important;
+          object-fit: cover !important;
+          object-position: center !important;
+      }
+            .container {
+                width: 100%;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            h1, h2, h3, h4 {
+                font-weight: 600;
+                line-height: 1.2;
+                margin-bottom: 1rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+                text-align: center;
+                margin-bottom: 3rem;
+            }
+
+            p {
+                margin-bottom: 1rem;
+                color: var(--text-light);
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 12px 28px;
+                border-radius: 6px;
+                text-decoration: none;
+                font-weight: 500;
+                transition: var(--transition);
+                cursor: pointer;
+                border: none;
+                font-size: 1rem;
+            }
+
+            .btn-primary {
+                background-color: var(--primary);
+                color: var(--white);
+            }
+
+            .btn-primary:hover {
+                background-color: var(--primary-dark);
+                transform: translateY(-2px);
+            }
+
+            .btn-outline {
+                background-color: transparent;
+                color: var(--text-dark);
+                border: 1px solid var(--border);
+            }
+
+            .btn-outline:hover {
+                background-color: var(--bg-light);
+                transform: translateY(-2px);
+            }
+
+            /* Header */
+            header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: var(--shadow);
+                z-index: 1000;
+            }
+
+            .navbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1.2rem 0;
+            }
+
+            .logo {
+                display: flex;
+                align-items: center;
+            }
+
+            .logo h2 {
+                margin: 0;
+                font-size: 1.5rem;
+            }
+
+            .logo span {
+                color: var(--primary);
+            }
+
+            .nav-menu {
+                display: flex;
+                list-style: none;
+            }
+
+            .nav-menu li {
+                margin-left: 2rem;
+            }
+
+            .nav-menu a {
+                text-decoration: none;
+                color: var(--text-dark);
+                font-weight: 500;
+                transition: var(--transition);
+                position: relative;
+            }
+
+            .nav-menu a:hover {
+                color: var(--primary);
+            }
+
+            .nav-menu a::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: -5px;
+                left: 0;
+                background-color: var(--primary);
+                transition: var(--transition);
+            }
+
+            .nav-menu a:hover::after {
+                width: 100%;
+            }
+
+            .hamburger {
+                display: none;
+                flex-direction: column;
+                cursor: pointer;
+            }
+
+            .bar {
+                width: 25px;
+                height: 3px;
+                background-color: var(--text-dark);
+                margin: 3px 0;
+                transition: var(--transition);
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 160px 0 100px;
+                background-color: var(--bg-light);
+            }
+
+            .hero-content {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 40px;
+            }
+
+            .hero-text {
+                flex: 1;
+            }
+
+            .hero-text h1 {
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-text p {
+                font-size: 1.125rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-buttons {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .hero-image {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+            }
+
+            .profile-image {
+                width: 350px;
+                height: 350px;
+                border-radius: 50%;
+                background-color: var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                box-shadow: var(--shadow);
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            .profile-image::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                border: 3px solid var(--primary);
+                border-radius: 50%;
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+                0% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(1.1);
+                    opacity: 0;
+                }
+            }
+
+            .profile-image i {
+                font-size: 8rem;
+                color: var(--text-light);
+            }
+
+            /* About Section */
+            .about-content {
+                display: flex;
+                align-items: center;
+                gap: 40px;
+               
+            }
+
+            .about-text {
+                flex: 1;
+            }
+
+            .about-image {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+            }
+
+            .skills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+
+            .skill {
+                background-color: var(--bg-light);
+                padding: 8px 16px;
+                border-radius: 20px;
+                font-size: 0.875rem;
+                border: 1px solid var(--border);
+            }
+
+            /* Services Section */
+            .services {
+                background-color: var(--bg-light);
+            }
+
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .service-card {
+                background-color: var(--white);
+                border-radius: 8px;
+                padding: 2rem;
+                text-align: center;
+                box-shadow: var(--shadow);
+                transition: var(--transition);
+            }
+
+            .service-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .service-icon {
+                width: 70px;
+                height: 70px;
+                background-color: rgba(37, 99, 235, 0.1);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 1.5rem;
+                color: var(--primary);
+                font-size: 1.5rem;
+            }
+
+            .service-card h3 {
+                margin-bottom: 1rem;
+            }
+
+            /* Portfolio Section */
+            .portfolio-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+
+            .portfolio-item {
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: var(--shadow);
+                transition: var(--transition);
+                position: relative;
+            }
+
+            .portfolio-item:hover {
+                transform: translateY(-5px);
+            }
+
+            .portfolio-image {
+                height: 250px;
+                background-color: var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-light);
+                font-size: 3rem;
+                overflow: hidden;
+            }
+
+            .portfolio-info {
+                padding: 1.5rem;
+            }
+
+            .portfolio-info h3 {
+                margin-bottom: 0.5rem;
+            }
+
+            /* Testimonials Section */
+            .testimonials {
+                background-color: var(--bg-light);
+            }
+
+            .testimonials-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+
+            .testimonial-card {
+                background-color: var(--white);
+                border-radius: 8px;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+            }
+
+            .testimonial-content {
+                margin-bottom: 1.5rem;
+                font-style: italic;
+                position: relative;
+            }
+
+            .testimonial-content::before {
+                content: """;
+                font-size: 4rem;
+                color: var(--primary);
+                opacity: 0.2;
+                position: absolute;
+                top: -20px;
+                left: -10px;
+            }
+
+            .testimonial-author {
+                display: flex;
+                align-items: center;
+            }
+
+            .author-avatar {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background-color: var(--border);
+                margin-right: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-light);
+                flex-shrink: 0;
+            }
+
+            .author-info h4 {
+                margin-bottom: 0.25rem;
+            }
+
+            .author-info span {
+                color: var(--text-light);
+                font-size: 0.875rem;
+            }
+
+            /* Contact Section */
+            .contact-content {
+                display: flex;
+                gap: 40px;
+            }
+
+            .contact-info {
+                flex: 1;
+            }
+
+            .contact-form {
+                flex: 1;
+            }
+
+            .contact-item {
+                display: flex;
+                margin-bottom: 2rem;
+            }
+
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+                background-color: rgba(37, 99, 235, 0.1);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 1rem;
+                color: var(--primary);
+                font-size: 1.25rem;
+                flex-shrink: 0;
+            }
+
+            .contact-details h3 {
+                margin-bottom: 0.5rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                font-family: 'Inter', sans-serif;
+                transition: var(--transition);
+            }
+
+            .form-group input:focus,
+            .form-group textarea:focus {
+                outline: none;
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            }
+
+            /* Footer */
+            footer {
+                background-color: var(--text-dark);
+                color: var(--white);
+                padding: 60px 0 20px;
+            }
+
+            .footer-content {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .footer-section h3,
+            .footer-section h4 {
+                color: var(--white);
+                margin-bottom: 1.5rem;
+            }
+
+            .footer-section p {
+                color: #d1d5db;
+            }
+
+            .footer-section ul {
+                list-style: none;
+            }
+
+            .footer-section ul li {
+                margin-bottom: 0.75rem;
+            }
+
+            .footer-section ul li a {
+                color: #d1d5db;
+                text-decoration: none;
+                transition: var(--transition);
+            }
+
+            .footer-section ul li a:hover {
+                color: var(--white);
+            }
+
+            .social-links {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .social-links a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                color: var(--white);
+                text-decoration: none;
+                transition: var(--transition);
+            }
+
+            .social-links a:hover {
+                background-color: var(--primary);
+                transform: translateY(-2px);
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 2rem;
+                border-top: 1px solid #374151;
+                color: #9ca3af;
+            }
+
+            /* Responsive Design */
+            @media (max-width: 992px) {
+                .hero-content,
+                .about-content,
+                .contact-content {
+                    flex-direction: column;
+                }
+
+                .hero-image,
+                .about-image {
+                    margin-top: 2rem;
+                }
+
+                .profile-image {
+                    width: 300px;
+                    height: 300px;
+                }
+
+                h1 {
+                    font-size: 2rem;
+                }
+
+                h2 {
+                    font-size: 1.75rem;
+                }
+
+                .services-grid {
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                }
+
+                .portfolio-grid {
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                }
+
+                .testimonials-grid {
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                }
+            }
+
+            @media (max-width: 768px) {
+                .nav-menu {
+                    position: fixed;
+                    left: -100%;
+                    top: 70px;
+                    flex-direction: column;
+                    background-color: var(--white);
+                    width: 100%;
+                    text-align: center;
+                    transition: var(--transition);
+                    box-shadow: var(--shadow);
+                    padding: 2rem 0;
+                }
+
+                .nav-menu.active {
+                    left: 0;
+                }
+
+                .nav-menu li {
+                    margin: 1rem 0;
+                }
+
+                .hamburger {
+                    display: flex;
+                }
+
+                .hamburger.active .bar:nth-child(2) {
+                    opacity: 0;
+                }
+
+                .hamburger.active .bar:nth-child(1) {
+                    transform: translateY(8px) rotate(45deg);
+                }
+
+                .hamburger.active .bar:nth-child(3) {
+                    transform: translateY(-8px) rotate(-45deg);
+                }
+
+                .hero-buttons {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .hero-buttons .btn {
+                    width: 100%;
+                    text-align: center;
+                }
+
+                section {
+                    padding: 60px 0;
+                }
+
+                .profile-image {
+                    width: 280px;
+                    height: 280px;
+                }
+
+                .services-grid,
+                .portfolio-grid,
+                .testimonials-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .container {
+                    padding: 0 15px;
+                }
+
+                h1 {
+                    font-size: 1.75rem;
+                }
+
+                h2 {
+                    font-size: 1.5rem;
+                    margin-bottom: 2rem;
+                }
+
+                .profile-image {
+                    width: 250px;
+                    height: 250px;
+                }
+
+                .profile-image i {
+                    font-size: 6rem;
+                }
+
+                .hero {
+                    padding: 120px 0 60px;
+                }
+
+                .hero-text p {
+                    font-size: 1rem;
+                }
+
+                .service-card,
+                .testimonial-card {
+                    padding: 1.5rem;
+                }
+
+                .portfolio-image {
+                    height: 200px;
+                }
+
+                .btn {
+                    padding: 10px 20px;
+                    font-size: 0.95rem;
+                }
+            }
+
+            @media (max-width: 400px) {
+                .profile-image {
+                    width: 220px;
+                    height: 220px;
+                }
+
+                .logo h2 {
+                    font-size: 1.25rem;
+                }
+
+                h1 {
+                    font-size: 1.5rem;
+                }
+
+                h2 {
+                    font-size: 1.35rem;
+                }
+            }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <h2>Alex <span>Morgan</span></h2>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Professional Auto Mechanic & Diagnostic Specialist</h1>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum, excepturi. Ullam explicabo numquam consectetur harum laudantium, quibusdam beatae facere unde est, sequi praesentium commodi magni labore, qui maiores. At tempora explicabo corporis porro aut. Accusantium, praesentium exercitationem distinctio vitae eum ut quasi consequatur, reprehenderit omnis architecto nam! Praesentium, ullam cumque?
+            </p>
+            <div class="hero-buttons">
+              <a href="#contact" class="btn btn-primary"
+                >Schedule Consultation</a
+              >
+              <a href="#portfolio" class="btn btn-outline">View My Work</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="profile-image">
+              <img
+                src="https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?q=80&w=1176&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut eligendi consequatur quasi numquam perferendis iste esse, necessitatibus nostrum, minus placeat rerum itaque. Mollitia molestiae porro, temporibus ullam delectus vero! Obcaecati aut inventore quam maiores incidunt molestias sunt blanditiis in temporibus autem totam unde vitae iste non, impedit perspiciatis error. Nihil!
+            </p>
+            <p>
+             Lorem ipsum, dolor sit amet consectetur adipisicing elit. Neque aliquam, ex reiciendis qui repellendus natus. Aut quibusdam voluptatibus et quam ea est ex vel odit. Ullam at dolore minima rem, id enim cupiditate adipisci quos veniam assumenda corporis, impedit fuga aperiam! Temporibus, cum! Tempora corrupti, voluptatibus recusandae soluta iste delectus!
+            </p>
+            <div class="skills">
+              <div class="skill">Engine Diagnostics</div>
+              <div class="skill">Transmission Repair</div>
+              <div class="skill">Electrical Systems</div>
+              <div class="skill">Brake Systems</div>
+              <div class="skill">Suspension</div>
+              <div class="skill">Performance Tuning</div>
+            </div>
+          </div>
+          <div class="about-image">
+            <div class="profile-image">
+              <img
+                src="https://plus.unsplash.com/premium_photo-1674375344746-2f27c4720440?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2>My Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-car-battery"></i>
+            </div>
+            <h3>Diagnostics & Electrical</h3>
+            <p>
+              Comprehensive computer diagnostics and electrical system
+              troubleshooting for accurate problem identification.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-oil-can"></i>
+            </div>
+            <h3>Engine Repair</h3>
+            <p>
+              Complete engine diagnostics, repair, and maintenance services to
+              keep your vehicle running smoothly.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3>Transmission Services</h3>
+            <p>
+              Automatic and manual transmission repair, rebuild, and maintenance
+              for optimal performance.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Preventive Maintenance</h3>
+            <p>
+              Regular maintenance services to prevent costly repairs and extend
+              your vehicle's lifespan.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Preventive Maintenance</h3>
+            <p>
+              Regular maintenance services to prevent costly repairs and extend
+              your vehicle's lifespan.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Preventive Maintenance</h3>
+            <p>
+              Regular maintenance services to prevent costly repairs and extend
+              your vehicle's lifespan.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Preventive Maintenance</h3>
+            <p>
+              Regular maintenance services to prevent costly repairs and extend
+              your vehicle's lifespan.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Preventive Maintenance</h3>
+            <p>
+              Regular maintenance services to prevent costly repairs and extend
+              your vehicle's lifespan.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Preventive Maintenance</h3>
+            <p>
+              Regular maintenance services to prevent costly repairs and extend
+              your vehicle's lifespan.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3>Preventive Maintenance</h3>
+            <p>
+              Regular maintenance services to prevent costly repairs and extend
+              your vehicle's lifespan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2>My Work</h2>
+        <div class="portfolio-grid">
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1613214150132-9606e332d68e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>BMW Engine Overhaul</h3>
+              <p>
+                Complete engine rebuild for a BMW 3 Series with 120,000 miles,
+                restoring performance and efficiency.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1498887960847-2a5e46312788?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>Ford F-150 Transmission</h3>
+              <p>
+                Transmission replacement and ECU reprogramming for improved
+                shifting and fuel economy.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1643701239119-0c1cd6b8c9a0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>Honda Civic Electrical</h3>
+              <p>
+                Diagnosed and repaired complex electrical issues causing
+                intermittent starting problems.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1643701239119-0c1cd6b8c9a0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>Honda Civic Electrical</h3>
+              <p>
+                Diagnosed and repaired complex electrical issues causing
+                intermittent starting problems.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1643701239119-0c1cd6b8c9a0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>Honda Civic Electrical</h3>
+              <p>
+                Diagnosed and repaired complex electrical issues causing
+                intermittent starting problems.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1643701239119-0c1cd6b8c9a0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>Honda Civic Electrical</h3>
+              <p>
+                Diagnosed and repaired complex electrical issues causing
+                intermittent starting problems.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1643701239119-0c1cd6b8c9a0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>Honda Civic Electrical</h3>
+              <p>
+                Diagnosed and repaired complex electrical issues causing
+                intermittent starting problems.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-image">
+              <img
+                src="https://images.unsplash.com/photo-1643701239119-0c1cd6b8c9a0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt=""
+              />
+            </div>
+            <div class="portfolio-info">
+              <h3>Honda Civic Electrical</h3>
+              <p>
+                Diagnosed and repaired complex electrical issues causing
+                intermittent starting problems.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+      <div class="container">
+        <h2>Client Testimonials</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                Alex diagnosed an issue with my Audi that three other mechanics
+                couldn't figure out. His expertise saved me thousands in
+                unnecessary repairs.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>Michael Roberts</h4>
+                <span>Audi A4 Owner</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                I've been taking my cars to Alex for five years. He's honest,
+                thorough, and his work is always exceptional. I wouldn't trust
+                anyone else with my vehicles.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>Sarah Johnson</h4>
+                <span>Regular Client</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                Alex explained the issues with my truck in terms I could
+                understand and provided options at different price points. The
+                transparency was refreshing.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>James Wilson</h4>
+                <span>Ford F-150 Owner</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                Alex explained the issues with my truck in terms I could
+                understand and provided options at different price points. The
+                transparency was refreshing.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>James Wilson</h4>
+                <span>Ford F-150 Owner</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                Alex explained the issues with my truck in terms I could
+                understand and provided options at different price points. The
+                transparency was refreshing.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>James Wilson</h4>
+                <span>Ford F-150 Owner</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                Alex explained the issues with my truck in terms I could
+                understand and provided options at different price points. The
+                transparency was refreshing.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>James Wilson</h4>
+                <span>Ford F-150 Owner</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                Alex explained the issues with my truck in terms I could
+                understand and provided options at different price points. The
+                transparency was refreshing.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>James Wilson</h4>
+                <span>Ford F-150 Owner</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                Alex explained the issues with my truck in terms I could
+                understand and provided options at different price points. The
+                transparency was refreshing.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="author-info">
+                <h4>James Wilson</h4>
+                <span>Ford F-150 Owner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Get In Touch</h2>
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h3>My Workshop</h3>
+                <p>123 Automotive Lane<br />Techville, ST 12345</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Call Me</h3>
+                <p>(555) 123-4567</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Email Me</h3>
+                <p>alex@automotivepro.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Working Hours</h3>
+                <p>Mon-Fri: 8:00 AM - 6:00 PM<br />Sat: 9:00 AM - 2:00 PM</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form>
+              <div class="form-group">
+                <input type="text" placeholder="Your Name" required />
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Your Email" required />
+              </div>
+              <div class="form-group">
+                <input type="tel" placeholder="Your Phone" />
+              </div>
+              <div class="form-group">
+                <input type="text" placeholder="Vehicle Make & Model" />
+              </div>
+              <div class="form-group">
+                <textarea
+                  placeholder="Describe your automotive needs"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Alex Morgan</h3>
+            <p>
+              Professional automotive technician specializing in diagnostics and
+              repair for European and Japanese vehicles.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Engine Diagnostics</a></li>
+              <li><a href="#services">Transmission Repair</a></li>
+              <li><a href="#services">Electrical Systems</a></li>
+              <li><a href="#services">Preventive Maintenance</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Connect With Me</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 Alex Morgan | Auto Specialist. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-menu a").forEach((n) =>
+        n.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          navMenu.classList.remove("active");
+        })
+      );
+    </script>
+  </body>
+</html> 
